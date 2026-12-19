@@ -1,0 +1,63 @@
+# KugouCore
+
+酷狗概念版（`com.kugou.android.lite`）控制内核，C# 单文件原生实现，用于在 Windows 上通过应用宝电脑版 / Androws 的 ADB 通道读取播放状态、控制播放、获取歌词，也可以作为本地 HTTP 服务运行（默认只监听 `127.0.0.1:8765`）。
+
+## 特性
+
+- 单文件 `src/KugouCore.cs`，只依赖 .NET Framework 自带的 `csc.exe` 与 `System.Web.Extensions`
+- 直连本机 ADB Server（5037）的快速通道，减少启动 `adb.exe` 的开销
+- 自动发现应用宝引擎每次启动随机变化的调试端口，也可以用环境变量 `KUGOU_SERIAL` 固定
+- 播放状态 / 播放控制 / 精确跳转 / 在线歌词检索与 LRC 解析 / 当前歌词行
+- HTTP 服务模式：`/health`、`/status`、`/play`、`/pause`、`/toggle`、`/next`、`/previous`、`/stop`、`/seek`、`/lyrics`、`/current-line`
+- 歌词缓存在可执行文件同级的 `歌词缓存/` 目录
+
+## 构建
+
+需要 Windows 与 .NET Framework 4.x（系统自带）：
+
+```powershell
+powershell -NoProfile -File .\build.ps1
+```
+
+脚本会先结束正在运行的 `KugouCore.exe`（防止锁文件），再编译生成同目录的 `KugouCore.exe`。
+
+## 使用
+
+```powershell
+# 单次命令
+.\KugouCore.exe status
+.\KugouCore.exe play
+.\KugouCore.exe pause
+.\KugouCore.exe next
+.\KugouCore.exe previous
+.\KugouCore.exe seek --ms 60000
+.\KugouCore.exe lyrics
+.\KugouCore.exe current-line
+
+# 本地 HTTP 服务（仅 127.0.0.1）
+.\KugouCore.exe server --port 8765
+
+# 指定设备串号（默认自动发现）
+$env:KUGOU_SERIAL = '127.0.0.1:5555'
+.\KugouCore.exe status
+```
+
+HTTP 示例：
+
+```powershell
+Invoke-RestMethod http://127.0.0.1:8765/status
+Invoke-RestMethod 'http://127.0.0.1:8765/seek?ms=60000'
+Invoke-RestMethod 'http://127.0.0.1:8765/lyrics?title=...&artist=...'
+```
+
+`/status` 的返回包含 `"service":"kugou-core"` 字段，调用方可据此判断端口上运行的是不是本内核。
+
+## 限制
+
+- 仅面向 Windows 上运行的应用宝电脑版 / Androws 版酷狗概念版
+- 精确跳转（seek）依赖 Android 引擎的 `cmd media_session` 能力，部分旧引擎不支持
+- 歌词检索依赖酷狗公开歌词接口，需要联网；离线时可读取 `歌词缓存/` 中已有缓存
+
+## 许可
+
+MIT，见 [LICENSE](LICENSE)。
