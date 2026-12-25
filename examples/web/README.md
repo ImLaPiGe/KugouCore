@@ -4,6 +4,7 @@
 
 ## 运行
 
+0. 准备设备：启动应用宝电脑版 / Androws 模拟器，或用 USB 连接开启了调试的 Android 手机，并运行酷狗概念版
 1. 先启动 KugouCore HTTP 服务（默认 `127.0.0.1:8765`）：
 
    ```powershell

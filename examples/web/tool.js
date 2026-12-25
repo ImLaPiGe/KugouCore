@@ -301,7 +301,7 @@ function applyStatus(s) {
   }
 }
 
-/* ---------------- 音量（cmd media_session volume，0~max 由模拟器决定） ---------------- */
+/* ---------------- 音量（cmd media_session volume，0~max 由设备决定） ---------------- */
 
 function applyVolume(d) {
   if (!d || d.volume == null) return;

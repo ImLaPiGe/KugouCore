@@ -1,11 +1,11 @@
 # KugouCore
 
-酷狗概念版（`com.kugou.android.lite`）控制内核，C# 单文件原生实现，用于在 Windows 上通过应用宝电脑版 / Androws 的 ADB 通道读取播放状态、控制播放、获取歌词，也可以作为本地 HTTP 服务运行（默认只监听 `127.0.0.1:8765`）。
+酷狗概念版（`com.kugou.android.lite`）控制内核，C# 单文件原生实现，用于在 Windows 上通过 ADB 读取播放状态、控制播放、获取歌词。支持应用宝电脑版 / Androws 模拟器，也支持开启 USB 调试的 Android 真机；也可以作为本地 HTTP 服务运行（默认只监听 `127.0.0.1:8765`）。
 
 ## 快速开始
 
-1. 启动应用宝电脑版 / Androws，并运行酷狗概念版
-2. 到 [Releases](https://github.com/ImLaPiGe/KugouCore/releases) 下载 `KugouCore-v1.0.0.zip` 并解压
+1. 准备设备并运行酷狗概念版：启动应用宝电脑版 / Androws，或用 USB 连接开启了调试的 Android 手机
+2. 到 [Releases](https://github.com/ImLaPiGe/KugouCore/releases) 下载最新 zip 并解压
 3. 双击 `examples\web\start-demo.cmd`：自动启动内核服务并打开独立网页控制台
 
 也可以手动运行：
@@ -27,7 +27,7 @@ powershell -NoProfile -File .\build.ps1
 
 - 单文件 `src/KugouCore.cs`，只依赖 .NET Framework 自带的 `csc.exe` 与 `System.Web.Extensions`
 - 直连本机 ADB Server（5037）的快速通道，减少启动 `adb.exe` 的开销
-- 自动发现应用宝引擎每次启动随机变化的调试端口，也可以用环境变量 `KUGOU_SERIAL` 固定
+- 自动发现设备：优先应用宝模拟器，找不到时回退到在线 USB 手机；可用环境变量 `KUGOU_SERIAL` 固定设备串号、`KUGOU_ADB` 指定 adb.exe 路径
 - 播放状态 / 播放控制 / 音量 / 精确跳转 / 在线歌词检索与 LRC 解析 / 当前歌词行 / 歌曲封面
 - HTTP 服务模式：`/health`、`/status`、`/play`、`/pause`、`/toggle`、`/play-pause`、`/next`、`/previous`、`/rewind`、`/forward`、`/stop`、`/seek`、`/volume`、`/lyrics`、`/current-line`、`/cover`
 - 歌词缓存在可执行文件同级的 `歌词缓存/` 目录，封面缓存在 `封面缓存/` 目录
