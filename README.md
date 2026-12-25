@@ -2,6 +2,27 @@
 
 酷狗概念版（`com.kugou.android.lite`）控制内核，C# 单文件原生实现，用于在 Windows 上通过应用宝电脑版 / Androws 的 ADB 通道读取播放状态、控制播放、获取歌词，也可以作为本地 HTTP 服务运行（默认只监听 `127.0.0.1:8765`）。
 
+## 快速开始
+
+1. 启动应用宝电脑版 / Androws，并运行酷狗概念版
+2. 到 [Releases](https://github.com/ImLaPiGe/KugouCore/releases) 下载 `KugouCore-v1.0.0.zip` 并解压
+3. 双击 `examples\web\start-demo.cmd`：自动启动内核服务并打开独立网页控制台
+
+也可以手动运行：
+
+```powershell
+# 编译（首次或改过源码后）
+powershell -NoProfile -File .\build.ps1
+
+# 单次查询 / 控制
+.\KugouCore.exe status
+.\KugouCore.exe play
+
+# 启动本地 HTTP 服务 + 独立网页控制台
+.\KugouCore.exe server --port 8765
+# 浏览器打开 examples\web\index.html
+```
+
 ## 特性
 
 - 单文件 `src/KugouCore.cs`，只依赖 .NET Framework 自带的 `csc.exe` 与 `System.Web.Extensions`
