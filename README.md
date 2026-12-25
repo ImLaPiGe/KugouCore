@@ -52,6 +52,20 @@ Invoke-RestMethod 'http://127.0.0.1:8765/lyrics?title=...&artist=...'
 
 `/status` 的返回包含 `"service":"kugou-core"` 字段，调用方可据此判断端口上运行的是不是本内核。
 
+## 示例：独立网页控制台（套用 NanoNote 酷狗工具页）
+
+`examples/web/` 是 NanoNote `tools/kugou/` 工具页的独立示例：沿用同一套界面与逻辑，只把宿主桥接换成浏览器 `fetch` 直连本机 HTTP 服务，不依赖 NanoNote。
+
+```powershell
+# 方式一：先启动服务，再用浏览器打开 examples\web\index.html
+.\KugouCore.exe server --port 8765
+
+# 方式二：直接双击 examples\web\start-demo.cmd
+# 没有 exe 时会自动编译，然后启动服务并打开页面
+```
+
+示例支持状态 / 歌词 / 封面 / 音量 / 播放控制；浏览器不能托管本地进程，所以页面里的「启动内核 / 停止内核」只给命令行提示。详见 [`examples/web/README.md`](examples/web/README.md)。
+
 ## 限制
 
 - 仅面向 Windows 上运行的应用宝电脑版 / Androws 版酷狗概念版
