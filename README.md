@@ -7,8 +7,8 @@
 - 单文件 `src/KugouCore.cs`，只依赖 .NET Framework 自带的 `csc.exe` 与 `System.Web.Extensions`
 - 直连本机 ADB Server（5037）的快速通道，减少启动 `adb.exe` 的开销
 - 自动发现应用宝引擎每次启动随机变化的调试端口，也可以用环境变量 `KUGOU_SERIAL` 固定
-- 播放状态 / 播放控制 / 精确跳转 / 在线歌词检索与 LRC 解析 / 当前歌词行 / 歌曲封面
-- HTTP 服务模式：`/health`、`/status`、`/play`、`/pause`、`/toggle`、`/next`、`/previous`、`/stop`、`/seek`、`/lyrics`、`/current-line`、`/cover`
+- 播放状态 / 播放控制 / 音量 / 精确跳转 / 在线歌词检索与 LRC 解析 / 当前歌词行 / 歌曲封面
+- HTTP 服务模式：`/health`、`/status`、`/play`、`/pause`、`/toggle`、`/play-pause`、`/next`、`/previous`、`/rewind`、`/forward`、`/stop`、`/seek`、`/volume`、`/lyrics`、`/current-line`、`/cover`
 - 歌词缓存在可执行文件同级的 `歌词缓存/` 目录，封面缓存在 `封面缓存/` 目录
 
 ## 构建
