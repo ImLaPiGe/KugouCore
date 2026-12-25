@@ -61,7 +61,15 @@ powershell -NoProfile -File .\build.ps1
 # 指定设备串号（默认自动发现）
 $env:KUGOU_SERIAL = '127.0.0.1:5555'
 .\KugouCore.exe status
+
+# Android 手机（USB 调试）
+# 较新的手机建议用新版 platform-tools 里的 adb.exe；把它放到 KugouCore.exe 同目录或标准路径即可
+$env:KUGOU_ADB = 'C:\platform-tools\adb.exe'   # 可选，也可把 adb.exe 放到程序同目录
+$env:KUGOU_SERIAL = '124a9e8c'                 # adb devices 里显示的手机串号
+.\KugouCore.exe status
 ```
+
+设备自动发现规则：优先应用宝模拟器的 `127.0.0.1:*`；没有模拟器时回退到在线 USB 手机；两者都在线或想固定设备时，用 `KUGOU_SERIAL` 指定串号。
 
 HTTP 示例：
 
@@ -89,8 +97,9 @@ Invoke-RestMethod 'http://127.0.0.1:8765/lyrics?title=...&artist=...'
 
 ## 限制
 
-- 仅面向 Windows 上运行的应用宝电脑版 / Androws 版酷狗概念版
-- 精确跳转（seek）依赖 Android 引擎的 `cmd media_session` 能力，部分旧引擎不支持
+- 面向 Windows 连接的应用宝电脑版 / Androws 模拟器，或开启 USB 调试的 Android 手机；目标应用为酷狗概念版
+- 手机端建议使用新版 `adb.exe`：应用宝自带的旧版 adb 可能枚举不到新手机
+- 精确跳转（seek）依赖 `cmd media_session` 能力，部分旧系统 / 旧引擎不支持
 - 歌词检索依赖酷狗公开歌词接口，需要联网；离线时可读取 `歌词缓存/` 中已有缓存
 
 ## 许可
