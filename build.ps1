@@ -1,5 +1,5 @@
 # 编译酷狗控制内核 KugouCore.exe（.NET Framework 自带的 csc.exe，无需额外依赖）
-# 用法：在任意目录执行 powershell -File tools\kugou\core\build.ps1
+# 用法：powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
 $ErrorActionPreference = 'Stop'
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 $csc = 'C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe'

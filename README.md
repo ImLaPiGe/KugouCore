@@ -11,8 +11,8 @@
 也可以手动运行：
 
 ```powershell
-# 编译（首次或改过源码后）
-powershell -NoProfile -File .\build.ps1
+# 编译（源码运行或改过源码后；发布 zip 内也带源码与脚本，可直接重编译）
+powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
 
 # 单次查询 / 控制
 .\KugouCore.exe status
@@ -45,15 +45,40 @@ powershell -NoProfile -File .\build.ps1
 ## 使用
 
 ```powershell
-# 单次命令
+# 查看完整帮助
+.\KugouCore.exe help
+
+# 状态查询
 .\KugouCore.exe status
+.\KugouCore.exe status --full
+
+# 播放控制
 .\KugouCore.exe play
 .\KugouCore.exe pause
+.\KugouCore.exe toggle
+.\KugouCore.exe play-pause
 .\KugouCore.exe next
 .\KugouCore.exe previous
+.\KugouCore.exe forward
+.\KugouCore.exe rewind
+.\KugouCore.exe stop
+
+# 音量与跳转
+.\KugouCore.exe volume
+.\KugouCore.exe volume --set 80
+.\KugouCore.exe volume --adj raise
+.\KugouCore.exe volume --adj lower
 .\KugouCore.exe seek --ms 60000
+
+# 歌词
 .\KugouCore.exe lyrics
+.\KugouCore.exe lyrics --title "歌名" --artist "歌手"
+.\KugouCore.exe lyrics --plain
 .\KugouCore.exe current-line
+.\KugouCore.exe current-line --offset 500
+
+# 通道健康检查
+.\KugouCore.exe health
 
 # 本地 HTTP 服务（仅 127.0.0.1）
 .\KugouCore.exe server --port 8765
@@ -63,11 +88,16 @@ $env:KUGOU_SERIAL = '127.0.0.1:5555'
 .\KugouCore.exe status
 
 # Android 手机（USB 调试）
-# 较新的手机建议用新版 platform-tools 里的 adb.exe；把它放到 KugouCore.exe 同目录或标准路径即可
+# 1) 用 adb devices 确认手机已连接并授权，记下串号（如 124a9e8c）
+adb devices
+# 2) 较新的手机建议用新版 platform-tools 里的 adb.exe；把它放到 KugouCore.exe 同目录或标准路径即可
 $env:KUGOU_ADB = 'C:\platform-tools\adb.exe'   # 可选，也可把 adb.exe 放到程序同目录
 $env:KUGOU_SERIAL = '124a9e8c'                 # adb devices 里显示的手机串号
 .\KugouCore.exe status
 ```
+
+> `previous` 可简写为 `prev`，`forward` 可简写为 `fast-forward`，`server` 可简写为 `serve`。
+> `lyrics` 还支持 `--nocache` 跳过本地歌词缓存重新联网检索；`current-line` 还支持 `--nocache`。
 
 设备自动发现规则：优先应用宝模拟器的 `127.0.0.1:*`；没有模拟器时回退到在线 USB 手机；两者都在线或想固定设备时，用 `KUGOU_SERIAL` 指定串号。
 
